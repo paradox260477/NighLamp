@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BluetoothEsp32" parent="@style/Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="colorBackground">@color/theme_dark_color_background</item>
+        <item name="colorBackgroundTitle">@color/theme_dark_color_background_title</item>
+        <item name="colorBackgroundToolbar">@color/theme_dark_color_background_toolbar</item>
+        <item name="colorBorderCardView">@color/theme_dark_color_border_card</item>
+        <item name="colorTabBackground">@color/theme_dark_color_background</item>
+        <item name="colorTabIndicator">@color/theme_dark_color_text_back_tab</item>
+        <item name="colorText">@color/theme_dark_color_text</item>
+        <item name="colorTextBackTab">@color/theme_dark_color_title_text</item>
+        <item name="colorTextTab">@color/theme_dark_color_text_tab</item>
+        <item name="colorTitleText">@color/theme_dark_color_title_text</item>
+    </style>
+</resources>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="colorBackground" format="color">
+    </attr>
+    <attr name="colorBackgroundTitle" format="color">
+    </attr>
+    <attr name="colorBackgroundToolbar" format="color">
+    </attr>
+    <attr name="colorBorderCardView" format="color">
+    </attr>
+    <attr name="colorTabBackground" format="color">
+    </attr>
+    <attr name="colorTabIndicator" format="color">
+    </attr>
+    <attr name="colorText" format="color">
+    </attr>
+    <attr name="colorTextBackTab" format="color">
+    </attr>
+    <attr name="colorTextTab" format="color">
+    </attr>
+    <attr name="colorTitleText" format="color">
+    </attr>
+    <color name="theme_dark_color_background">#1f2930</color>
+    <color name="theme_dark_color_background_title">#1d242b</color>
+    <color name="theme_dark_color_background_toolbar">#1d262c</color>
+    <color name="theme_dark_color_border_card">#4e422b</color>
+    <color name="theme_dark_color_text">#fdd58f</color>
+    <color name="theme_dark_color_text_back_tab">#ffae70</color>
+    <color name="theme_dark_color_text_tab">#e3ba72</color>
+    <color name="theme_dark_color_title_text">#ffae70</color>
+    <color name="theme_light_color_background">#ece7db</color>
+    <color name="theme_light_color_background_title">#589bff</color>
+    <color name="theme_light_color_background_toolbar">#f3e9de</color>
+    <color name="theme_light_color_border_card">#3c79f3</color>
+    <color name="theme_light_color_text">#303057</color>
+    <color name="theme_light_color_text_back_tab">#ffae70</color>
+    <color name="theme_light_color_text_tab">#e3ba72</color>
+    <color name="theme_light_color_title_text">#111723</color>
+    <string name="ErrorConnect">Ошибка подключения!</string>
+    <string name="about">Приложение NightLamp, предназначено для управления: Ночниками, Панно, светодиодными лентами на базе микроконтроллера ESP32</string>
+    <string name="app_name">NighLamp</string>
+    <string name="connecting">Подключаемся</string>
+    <string name="currentEffect">Эффекты/ Текущий эффект:</string>
+    <string name="currentPalette">Палитры/ Текущая палитра:</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="noPpairedDevices">Нет сопряжённых устройств</string>
+    <string name="numLeds">Число светодиодов:</string>
+    <string name="selectColor">Выбор цвета</string>
+    <string name="settingNumLeds">Число светодиодов:</string>
+    <string name="settingTimeChangeEffect">Смена эффекта через:</string>
+    <string name="settingTimeChangePalette">Смена палитры через:</string>
+    <string name="settingTimeOtt">Выключить через:</string>
+    <string name="startText">Что нового: \n - Переписан код; \n - Устранены выявленные ошибки; \n - Изменена иконка приложения; \n - Добавлена \"Тёмная тема.\" Включается в настройках; \n - Добавлен пункт в Меню \"О приложении\"; \n - Появилась возможность изменять название устройств если их более одного. \nДля этого нужно сделать долгое нажатие по устройству в выпадающем списке. После чего откроется диалоговое окно для переименования;</string>
+    <string name="timeChangeEffect">Смена эффекта через:</string>
+    <string name="timeChangePalette">Смена палитры через:</string>
+    <string name="timeOff">Выключить через:</string>
+    <string name="textChangeVersion">Изменения</string>
+    <style name="MySerifBold" parent="@style/TextAppearance.AppCompat.Large">
+        <item name="android:textSize">18sp</item>
+        <item name="android:typeface">serif</item>
+    </style>
+    <style name="Theme.BluetoothEsp32" parent="@style/Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="colorBackground">@color/theme_light_color_background</item>
+        <item name="colorBackgroundTitle">@color/theme_light_color_background_title</item>
+        <item name="colorBackgroundToolbar">@color/theme_light_color_background_toolbar</item>
+        <item name="colorBorderCardView">@color/theme_light_color_border_card</item>
+        <item name="colorTabBackground">@color/theme_light_color_background</item>
+        <item name="colorTabIndicator">@color/theme_light_color_text</item>
+        <item name="colorText">@color/theme_light_color_text</item>
+        <item name="colorTextBackTab">@color/theme_light_color_title_text</item>
+        <item name="colorTextTab">@color/theme_light_color_text</item>
+        <item name="colorTitleText">@color/theme_light_color_title_text</item>
+    </style>
+    <style name="buttonStyle" parent="@style/Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorTextTab</item>
+        <item name="android:background">?attr/colorTabBackground</item>
+    </style>
+    <style name="menuStyle" parent="@style/Theme.Material3.DayNight.NoActionBar">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">?attr/colorText</item>
+        <item name="android:divider">#dddddd</item>
+        <item name="android:dividerHeight">3dp</item>
+        <item name="android:colorControlNormal">?attr/colorTextTab</item>
+        <item name="android:backgroundTint">?attr/colorTabBackground</item>
+    </style>
+    <style name="numPickerStyle" parent="@style/Theme.Material3.DayNight.NoActionBar">
+        <item name="android:textColorPrimary">?attr/colorText</item>
+        <item name="colorControlNormal">?attr/colorTabIndicator</item>
+    </style>
+    <style name="switchStyle" parent="@style/Theme.Material3.DayNight.NoActionBar">
+        <item name="android:colorForeground">?attr/colorBorderCardView</item>
+        <item name="colorControlActivated">?attr/colorTextTab</item>
+        <item name="colorSwitchThumbNormal">?attr/colorTextBackTab</item>
+    </style>
+    <style name="tabStyle" parent="@style/TextAppearance.AppCompat.Large">
+        <item name="android:textSize">18sp</item>
+        <item name="android:typeface">serif</item>
+    </style>
+</resources>

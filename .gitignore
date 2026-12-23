@@ -1,0 +1,23 @@
+# Local secrets / server access
+SERVER_ACCESS.local
+SERVER_ACCESS.local.md
+app/local.properties
+
+# Android / Gradle / IDE
+app/.gradle/
+app/.idea/
+app/build/
+app/mobile/build/
+app/*.iml
+*.iml
+
+# Firmware build outputs
+firmware/.pio/
+*.bin
+*.elf
+
+# Reference APK dump and tool caches
+docs/reference/
+.freebuff/
+__pycache__/
+*.pyc
