@@ -35,6 +35,7 @@
 #define NUM_COLORS 12
 #define MAX_TIME_MINUTES 1439 // app time pickers: 0..23 h, 1..59 min -> 1..1439; also used as upper bound for safety
 #define STATE_MIN_INTERVAL_MS 30 // min gap between state packets (app parses one JSON per BT read)
+#define FADE_MS 350             // crossfade when the palette or the effect changes
 
 // Defaults (match a factory device observed in the app)
 #define DEF_POWER 1
@@ -54,9 +55,41 @@
 #define DEF_SCHEDULE_OFF (23 * 60)  // 23:00 local time
 
 // ------------------------- Globals -------------------------
-CRGB leds[MAX_LEDS];
+CRGB leds[MAX_LEDS];      // effect working buffer (state of the animations)
+CRGB ledsShow[MAX_LEDS];  // what is actually sent to the strip
+CRGB ledsPrev[MAX_LEDS];  // snapshot taken when a crossfade starts
 BluetoothSerial SerialBT;
 Preferences prefs;
+
+// ------------------------- Crossfade -------------------------
+bool fadeActive = false;
+uint32_t fadeStartMs = 0;
+
+// Starts a crossfade from the currently displayed frame to whatever is drawn next.
+void startCrossfade() {
+  memcpy(ledsPrev, ledsShow, sizeof(ledsPrev));
+  fadeStartMs = millis();
+  fadeActive = true;
+}
+
+// Blends the working buffer into the output buffer and shows it.
+void updateDisplay() {
+  uint8_t t = 255;
+  if (fadeActive) {
+    uint32_t elapsed = millis() - fadeStartMs;
+    if (elapsed >= FADE_MS) {
+      fadeActive = false;
+    } else {
+      t = (uint8_t)((elapsed * 255UL) / FADE_MS);
+    }
+  }
+  if (fadeActive) {
+    for (uint16_t i = 0; i < MAX_LEDS; i++) ledsShow[i] = blend(ledsPrev[i], leds[i], t);
+  } else {
+    memcpy(ledsShow, leds, sizeof(ledsShow));
+  }
+  FastLED.show();
+}
 
 uint16_t numberLed = DEF_NUMBER_LED;
 uint8_t brightness = DEF_BRIGHTNESS;
@@ -421,6 +454,7 @@ void handleAutoEffectChange() {
   } else {
     return;
   }
+  startCrossfade();
   resetEffectState();
   saveSettings();
   requestState();
@@ -439,6 +473,7 @@ void handleAutoPaletteChange() {
     return;
   }
   selectPalette(paletteId, currentPalette);
+  startCrossfade();
   saveSettings();
   requestState();
 }
@@ -489,6 +524,7 @@ void handleCommand(const String& msg) {
     if (commands >= 0 && commands < EFFECT_COUNT) {
       effectId = (uint8_t)commands;
       modeEffect = 4; // manual effect selection (stops effect timer)
+      startCrossfade();
       resetEffectState();
       saveSettings();
       requestState();
@@ -498,6 +534,7 @@ void handleCommand(const String& msg) {
       paletteId = (uint8_t)commands;
       modePalette = 3; // manual palette selection (stops palette timer)
       selectPalette(paletteId, currentPalette);
+      startCrossfade();
       saveSettings();
       requestState();
     }
@@ -512,6 +549,7 @@ void handleCommand(const String& msg) {
         // Tap on a color card: switch to solid color mode
         selectedColorId = (uint8_t)colorId;
         modeEffect = 3;
+        startCrossfade();
         saveSettings();
         requestState();
       } else if (flag == 2) {
@@ -525,6 +563,7 @@ void handleCommand(const String& msg) {
         if (valid) customColors[colorId] = c;
         selectedColorId = (uint8_t)colorId;
         modeEffect = 3;
+        startCrossfade();
         saveSettings();
         saveColors();
         requestState();
@@ -653,9 +692,10 @@ void setup() {
   loadSettings();
   applyPalette();
 
-  FastLED.addLeds<LED_TYPE, DATA_PIN, COLOR_ORDER>(leds, MAX_LEDS);
+  FastLED.addLeds<LED_TYPE, DATA_PIN, COLOR_ORDER>(ledsShow, MAX_LEDS);
   FastLED.setBrightness(brightness);
   fill_solid(leds, MAX_LEDS, CRGB::Black);
+  fill_solid(ledsShow, MAX_LEDS, CRGB::Black);
   FastLED.show();
 
   SerialBT.begin(DEVICE_NAME);
@@ -681,12 +721,7 @@ void loop() {
 
   if (!powerState) {
     fill_solid(leds, MAX_LEDS, CRGB::Black);
-    FastLED.show();
-    delay(20);
-    return;
-  }
-
-  if (modeEffect == 3) {
+  } else if (modeEffect == 3) {
     // Solid color mode (after tapping a color card or editing in picker)
     fill_solid(leds, MAX_LEDS, CRGB::Black);
     fill_solid(leds, numberLed, customColors[selectedColorId]);
@@ -695,6 +730,6 @@ void loop() {
     if (numberLed < MAX_LEDS) fill_solid(leds + numberLed, MAX_LEDS - numberLed, CRGB::Black);
   }
 
-  FastLED.show();
-  FastLED.delay(16);
+  updateDisplay();
+  delay(powerState ? 16 : 20);
 }
